@@ -67,4 +67,34 @@ describe('mergeDesign', () => {
       gap: 4,
     });
   });
+
+  describe('null（取り消す値）', () => {
+    it('1つの値の null は、fallbackDesign で補わずに残す', () => {
+      expect(
+        mergeDesign(
+          definition,
+          { gap: null },
+          { gap: 4, indicator: { size: 16 } },
+        ),
+      ).toEqual({ gap: null, indicator: { size: 16 } });
+    });
+
+    it('状態の null は、その状態を fallbackDesign で補わない', () => {
+      expect(
+        mergeDesign(
+          definition,
+          { indicator: { backgroundColor: { checked: null } } },
+          { indicator: { backgroundColor: { base: 'red', checked: 'pink' } } },
+        ),
+      ).toEqual({
+        indicator: { backgroundColor: { base: 'red', checked: null } },
+      });
+    });
+
+    it('fallbackDesign の null も、design で指定していなければ残す', () => {
+      expect(mergeDesign(definition, {}, { gap: null })).toEqual({
+        gap: null,
+      });
+    });
+  });
 });

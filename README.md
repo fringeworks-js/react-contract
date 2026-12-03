@@ -179,6 +179,8 @@ createDesignStyle('frg-checkbox', definition, {
 // }
 ```
 
+Passing `null` as a value clears it. The value from `fallbackDesign` is not used and the variable for that state is not written, so the component goes back to the default value in its CSS. Use it to clear an app-wide value where the component is used (`mergeDesign` and `createEffectiveDesign` also keep `null` as a value that clears).
+
 | Parameter         | Type        | Description                                                                                                                          |
 | ----------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `prefix`          | `string`    | The part of the CSS variable names before the part name (`frg-checkbox` and so on, without `--`)                                     |
@@ -294,6 +296,10 @@ export const AppCheckbox = withDesign(Checkbox, {
 
 // Place it as is on screens. The design given where it is used wins over the app-wide values
 <AppCheckbox design={{ gap: 4 }}>I agree</AppCheckbox>;
+// To clear an app-wide value and go back to the component default, pass null
+<AppCheckbox design={{ indicator: { backgroundColor: { checked: null } } }}>
+  I agree
+</AppCheckbox>;
 ```
 
 - The component must take design values with `design` and `fallbackDesign` props (merged with `createEffectiveDesign`) and have its design definition in a static `designDefinition` property (every component of `@fringeworks/react-components` has one). Your own components can be wrapped too by adding `designDefinition`.

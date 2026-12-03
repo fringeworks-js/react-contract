@@ -116,7 +116,7 @@ type PartDesign<D> = {
   -readonly [
     P in keyof D & DesignProperty
   ]?: D[P] extends readonly (infer S extends DesignState)[]
-    ? DesignValue<DesignPropertyValues[P], S>
+    ? DesignValue<DesignPropertyValues[P] | null, S>
     : never;
 };
 

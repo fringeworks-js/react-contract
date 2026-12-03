@@ -31,7 +31,7 @@ const UNITS: Partial<Record<DesignProperty, string>> = {
   rotate: 'deg',
 };
 
-type AnyValue = DesignValue<string | number, DesignState>;
+type AnyValue = DesignValue<string | number | null, DesignState>;
 type AnyPartDesign = Partial<Record<DesignProperty, AnyValue>>;
 
 /**
@@ -58,9 +58,10 @@ function writePart(
     );
     for (const [state, value] of Object.entries(filled) as [
       'base' | DesignState,
-      string | number | undefined,
+      string | number | null | undefined,
     ][]) {
-      if (value === undefined) {
+      // null は取り消す値。CSS 変数を書かず、部品の CSS の既定の値にする
+      if (value === undefined || value === null) {
         continue;
       }
       const name = state === 'base' ? property : `${property}-${state}`;
@@ -81,6 +82,7 @@ function writePart(
  * - 1つの値は、そのプロパティで効くすべての状態の変数に書く（`'red'` なら `-hover` なども `red`）
  * - 状態ごとのオブジェクトは、書いた状態の変数だけを書く（省略した状態は、部品の CSS の既定の値のまま）
  * - `fallbackDesign` を渡すと、`design` で指定していないプロパティ・状態を、その値で補う（アプリで決めた既定の値など）
+ * - `null` は取り消す値。`fallbackDesign` の値を使わず、その状態の変数を書かない（部品の CSS の既定の値になる）
  * - 長さの数値は px を付け、`rotate` の数値は deg を付け、`opacity`・`fontWeight`・`lineHeight`・可変フォントの軸の数値は単位なしで書く
  *
  * @example

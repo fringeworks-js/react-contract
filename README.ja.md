@@ -179,6 +179,8 @@ createDesignStyle('frg-checkbox', definition, {
 // }
 ```
 
+値に `null` を渡すと、取り消す値になります。`fallbackDesign` の値を使わず、その状態の変数を書かないので、部品の CSS の既定の値に戻ります。アプリで共通の値を、使う場所で取り消すときに使います（`mergeDesign`・`createEffectiveDesign` も、`null` を取り消す値として残します）。
+
 | 引数              | 型          | 説明                                                                                                             |
 | ----------------- | ----------- | ---------------------------------------------------------------------------------------------------------------- |
 | `prefix`          | `string`    | CSS 変数の名前の、部分より前（`frg-checkbox` など。`--` は付けない）                                             |
@@ -294,6 +296,10 @@ export const AppCheckbox = withDesign(Checkbox, {
 
 // 画面ではそのまま置く。使う場所の design は、アプリで共通の値より優先する
 <AppCheckbox design={{ gap: 4 }}>同意する</AppCheckbox>;
+// アプリで共通の値を取り消し、部品の既定の値に戻すときは null を渡す
+<AppCheckbox design={{ indicator: { backgroundColor: { checked: null } } }}>
+  同意する
+</AppCheckbox>;
 ```
 
 - 包む部品は、`design`・`fallbackDesign` プロパティでデザインの値を受け取り（`createEffectiveDesign` で重ねる）、静的なプロパティ `designDefinition` にデザインの定義を持つものです（`@fringeworks/react-components` の部品はどれも持っています）。自作の部品も、`designDefinition` を付ければ包めます。

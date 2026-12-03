@@ -8,7 +8,7 @@ import type {
   DesignValue,
 } from '../createDesignStyle';
 
-type AnyValue = DesignValue<string | number, DesignState>;
+type AnyValue = DesignValue<string | number | null, DesignState>;
 type AnyPartDesign = Partial<Record<DesignProperty, AnyValue>>;
 
 /**
@@ -36,9 +36,13 @@ function mergePart(
       if (defaultValue !== undefined) {
         merged[property] = defaultValue;
       }
-    } else if (typeof value === 'object' && defaultValue !== undefined) {
-      // 状態ごとのオブジェクトで省略した状態を、既定の値で補う
-      merged[property] = fillStyleState<string | number, DesignState>(
+    } else if (
+      typeof value === 'object' &&
+      value !== null &&
+      defaultValue !== undefined
+    ) {
+      // 状態ごとのオブジェクトで省略した状態を、既定の値で補う（null の状態は補わない）
+      merged[property] = fillStyleState<string | number | null, DesignState>(
         value,
         states,
         defaultValue,
@@ -58,6 +62,7 @@ function mergePart(
  *
  * - `design` の1つの値は、`fallbackDesign` の値をすべての状態で上書きする
  * - `design` の状態ごとのオブジェクトは、省略した状態を `fallbackDesign` で補う
+ * - `null` は取り消す値として残し、`fallbackDesign` の値で補わない（`createDesignStyle` は `null` の変数を書かない）
  *
  * @example
  * mergeDesign(definition, { indicator: { backgroundColor: { base: 'blue' } } }, {

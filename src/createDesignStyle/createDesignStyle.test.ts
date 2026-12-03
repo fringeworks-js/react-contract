@@ -198,4 +198,36 @@ describe('createDesignStyle', () => {
     };
     expect(ng).toBeDefined();
   });
+
+  describe('null（取り消す値）', () => {
+    const fallbackDesign: Design<typeof definition> = {
+      gap: 4,
+      indicator: { backgroundColor: { base: 'red', checked: 'pink' } },
+    };
+
+    it('1つの値の null は、fallbackDesign を使わず、どの状態の変数も書かない', () => {
+      expect(
+        createDesignStyle(
+          'frg-checkbox',
+          definition,
+          { gap: null, indicator: { backgroundColor: null } },
+          fallbackDesign,
+        ),
+      ).toEqual({});
+    });
+
+    it('状態の null は、その状態の変数だけを書かない', () => {
+      expect(
+        createDesignStyle(
+          'frg-checkbox',
+          definition,
+          { indicator: { backgroundColor: { checked: null } } },
+          fallbackDesign,
+        ),
+      ).toEqual({
+        '--frg-checkbox-gap': '4px',
+        '--frg-checkbox-indicator-backgroundColor': 'red',
+      });
+    });
+  });
 });
